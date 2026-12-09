@@ -121,7 +121,42 @@ The runtime image is `node:20-alpine`, which typically has **no `wget`**. Compos
 
 - Not part of the live path. See `nginx/` and `waf/` only if you plan a future multi-service stack.
 
-## 10. Production Readiness Checklist (current stack)
+## 10. Staging preview (executive redesign branch)
+
+Use a **separate Dokploy application** for visual staging. Do **not** retarget the production app away from `main`.
+
+Staging branch for the executive redesign: **`staging/executive-redesign`**.
+
+`DOKPLOY_*` API credentials (if any) are bound to Cursor publish-app only and are **not** available in this VM—configure staging in the Dokploy UI at `dokploy.csadocs.com`.
+
+### Create a staging app in Dokploy
+
+1. Sign in to `dokploy.csadocs.com`.
+2. Create a **new** Docker Compose application (example name: `bryansmith-tech-staging`). Keep the production app untouched.
+3. Connect the same Git repository.
+4. Set the deploy branch to **`staging/executive-redesign`** (not `main`).
+5. Set compose file path to `docker-compose.yml` (same as production).
+6. Copy env from production as needed:
+   - `GITHUB_TOKEN` (optional, recommended)
+   - Prefer **omitting** `GOATCOUNTER_CODE` on staging so analytics stay production-only
+   - `SITE_URL=https://<your-staging-host>` (Open Graph absolute URLs)
+7. Add a staging domain only—examples:
+   - `staging.bryansmith.tech`, or
+   - a Dokploy-provided preview host for this app
+8. Point Dokploy ingress at the compose service port published in `docker-compose.yml` (currently container port **80** on the live compose file).
+9. Enable TLS for the staging domain.
+10. Deploy and verify:
+    - `https://<staging-host>/`
+    - `https://<staging-host>/api/health`
+11. Enable auto-deploy on push to `staging/executive-redesign` if you want continuous previews.
+
+### Guardrails
+
+- Production stays on `main` → `bryansmith.tech`.
+- Do **not** merge the staging redesign PR until Bryan explicitly approves.
+- After approval, merge to `main` and let the **production** Dokploy app redeploy from `main` as usual.
+
+## 11. Production Readiness Checklist (current stack)
 
 - [x] Single `app` container on Dokploy
 - [x] HTTPS/TLS at Dokploy ingress → port 3000
