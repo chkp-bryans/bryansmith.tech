@@ -85,6 +85,10 @@ The app image is `node:20-alpine`. Alpine does **not** ship `wget` by default. T
 - Frontend fetches content asynchronously
 
 
+## Staging (systems topology redesign)
+
+Branch `cursor/systems-topology-redesign-1f5e` is a **staging preview only**. Do not merge to `main` and do not retarget production Dokploy or DNS. See `DEPLOYMENT.md` §11 for how to stand up a separate Dokploy staging app if desired.
+
 ## Analytics (GoatCounter)
 
 Set `GOATCOUNTER_CODE` to the GoatCounter subdomain code. Production value is **`psuimpreza`** (`https://psuimpreza.goatcounter.com`). When set, the site embeds the standard GoatCounter snippet on the homepage, writing pages, and 404:

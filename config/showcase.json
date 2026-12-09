@@ -3,16 +3,16 @@
     {
       "repo": "chkp-bryans/web-detective",
       "title": "Web Detective",
-      "description": "Python toolkit for investigating web behavior and security signals—useful when automation has to trust what a site actually does.",
+      "description": "Python toolkit for investigating web behavior and security signals, useful when automation has to trust what a site actually does.",
       "stars": 0,
       "highlight": "Security tooling"
     },
     {
       "repo": "chkp-bryans/terraform-azure-vwan-checkpoint",
-      "title": "Azure vWAN + Check Point",
-      "description": "One-shot Terraform for Azure Virtual WAN, hub, and Check Point NVAs—cloud security infrastructure as code.",
+      "title": "Azure Virtual WAN security stack",
+      "description": "One-shot Terraform for Azure Virtual WAN, hub, and cloud security network virtual appliances as infrastructure as code.",
       "stars": 0,
-      "highlight": "Azure + Check Point"
+      "highlight": "Cloud security"
     }
   ]
 }

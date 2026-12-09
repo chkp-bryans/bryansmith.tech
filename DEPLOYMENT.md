@@ -138,3 +138,18 @@ The runtime image is `node:20-alpine`, which typically has **no `wget`**. Compos
    - `GOATCOUNTER_CODE=psuimpreza` (production code; omit to disable analytics)
    - `SITE_URL=https://bryansmith.tech` (optional; Open Graph absolute URLs)
 3. Redeploy. Writings remain shareable at `/writings/<slug>` (example: `/writings/nfl-ai-sideline-who-trusts-it`).
+
+## 11. Staging (systems topology redesign) — DO NOT MERGE / DO NOT TOUCH PRODUCTION
+
+Preview-only branch: `cursor/systems-topology-redesign-1f5e`.
+
+**Do not** retarget the production Dokploy app or change DNS for `bryansmith.tech`.
+
+If you want a visual preview:
+
+1. Create a **separate** Dokploy app (new app, not the live one).
+2. Point it at branch `cursor/systems-topology-redesign-1f5e`.
+3. Compose: `docker-compose.yml` (same as production).
+4. Use a staging host only (example: a non-production subdomain you already control).
+5. Prefer omitting `GOATCOUNTER_CODE` on staging; set `SITE_URL` to the staging origin for Open Graph checks.
+6. Approve explicitly before any merge to `main` or any production Dokploy/DNS change.

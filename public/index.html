@@ -3,30 +3,49 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bryan Smith | Digital Workers, Cloud Security &amp; Infrastructure</title>
-  <meta name="description" content="Bryan Smith teaches individuals, SMBs, and enterprises how to put digital workers to work, with cloud cybersecurity leadership at Check Point and deep roots in resilient network, wireless, and phone infrastructure.">
+  <title>Bryan Smith | Digital Workers &amp; Cloud Security</title>
+  <meta name="description" content="Bryan Smith builds practical AI digital workers and teaches cloud security. Lehigh Valley, PA. Husband, dad of six, infrastructure engineer turned Solutions Architect.">
+  <link rel="canonical" href="https://bryansmith.tech/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bryan Smith | Digital Workers &amp; Cloud Security">
+  <meta property="og:description" content="Practical AI digital workers, cloud security, and systems that hold up. Personal site of Bryan Smith.">
+  <meta property="og:url" content="https://bryansmith.tech/">
+  <meta property="og:image" content="https://bryansmith.tech/bs.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bryan Smith | Digital Workers &amp; Cloud Security">
+  <meta name="twitter:description" content="Practical AI digital workers, cloud security, and systems that hold up.">
+  <meta name="twitter:image" content="https://bryansmith.tech/bs.jpg">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/styles.css?v=social2">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css?v=systems1">
+  <script src="/js/theme-boot.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
-  <div class="page-atmosphere" aria-hidden="true"></div>
+  <div class="topo-atmosphere" aria-hidden="true"></div>
+
   <header class="site-header" aria-label="Site header">
     <nav class="container nav" aria-label="Primary navigation">
       <a href="#top" class="logo" aria-label="Bryan Smith home">
-        <img class="logo-mark" src="/brand-mark.svg" width="28" height="28" alt="">
+        <img class="logo-mark" src="/brand-mark.svg" width="32" height="32" alt="">
         <span class="logo-text">
           <span class="logo-name">Bryan Smith</span>
           <span class="logo-domain">bryansmith.tech</span>
         </span>
       </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch color theme">
+          <span class="theme-toggle-icon" aria-hidden="true"></span>
+          <span class="theme-toggle-label">Theme</span>
+        </button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      </div>
       <div id="primary-nav" class="nav-links">
         <a href="#writings">Writings</a>
-        <a href="#work">Selected work</a>
+        <a href="#builds">Builds</a>
+        <a href="#speaking">Speaking</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </div>
@@ -34,32 +53,97 @@
   </header>
 
   <main id="main-content">
-    <section id="top" class="hero container">
-      <div class="hero-copy-block">
-        <p class="brand-lockup">
-          <span class="brand-name">Bryan Smith</span>
-          <span class="brand-domain">bryansmith.tech</span>
-        </p>
-        <h1>I help you put digital workers to work.</h1>
-        <p class="hero-copy">Not AI hype—digital assistants that take real load off your day. I teach individuals, SMBs, and enterprises how to use them where it actually matters.</p>
-        <div class="cta-row">
-          <a class="btn primary" href="#contact">Talk with me</a>
-          <a class="btn" href="#writings">Read writings</a>
+    <section id="top" class="hero" aria-labelledby="hero-heading">
+      <div class="hero-stage">
+        <div class="hero-copy-block">
+          <p class="brand-lockup">
+            <span class="brand-name">Bryan Smith</span>
+            <span class="brand-domain">bryansmith.tech</span>
+          </p>
+          <h1 id="hero-heading">Digital workers that take real load off your day.</h1>
+          <p class="hero-copy">I design practical artificial intelligence assistants for people, small businesses, and enterprises, grounded in cloud security and systems that stay up.</p>
+          <div class="cta-row">
+            <a class="btn primary" href="#contact">Start a conversation</a>
+            <a class="btn" href="#writings">Read writings</a>
+          </div>
         </div>
+
+        <aside class="hero-topology" aria-label="Digital worker topology diagram">
+          <svg class="topo-svg" viewBox="0 0 560 480" role="img" aria-labelledby="topo-title topo-desc">
+            <title id="topo-title">Bryan at the center of a digital worker network</title>
+            <desc id="topo-desc">A node graph with Bryan in the middle connected to specialist agents for scheduling, home lab, writing, security, and coaching.</desc>
+            <defs>
+              <radialGradient id="nodeGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="var(--signal)" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="var(--signal)" stop-opacity="0"/>
+              </radialGradient>
+              <marker id="arrowHead" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                <path d="M0,0 L6,3 L0,6 Z" fill="var(--edge)"/>
+              </marker>
+            </defs>
+
+            <g class="topo-grid" aria-hidden="true">
+              <path d="M40 40 H520 M40 120 H520 M40 200 H520 M40 280 H520 M40 360 H520 M40 440 H520"/>
+              <path d="M40 40 V440 M120 40 V440 M200 40 V440 M280 40 V440 M360 40 V440 M440 40 V440 M520 40 V440"/>
+            </g>
+
+            <g class="topo-edges" stroke="var(--edge)" stroke-width="1.5" fill="none">
+              <path class="edge" id="edge-1" d="M280 240 L120 110"/>
+              <path class="edge" id="edge-2" d="M280 240 L440 100"/>
+              <path class="edge" id="edge-3" d="M280 240 L100 300"/>
+              <path class="edge" id="edge-4" d="M280 240 L460 310"/>
+              <path class="edge" id="edge-5" d="M280 240 L280 400"/>
+              <path class="edge" id="edge-6" d="M120 110 L100 300" stroke-dasharray="4 6" opacity="0.45"/>
+              <path class="edge" id="edge-7" d="M440 100 L460 310" stroke-dasharray="4 6" opacity="0.45"/>
+            </g>
+
+            <g class="topo-packets" aria-hidden="true">
+              <circle class="packet packet-1" r="3.5" fill="var(--flare)"/>
+              <circle class="packet packet-2" r="3.5" fill="var(--signal)"/>
+              <circle class="packet packet-3" r="3" fill="var(--node-accent)"/>
+            </g>
+
+            <g class="topo-node node-agent" transform="translate(120 110)">
+              <circle class="node-ring" r="34" fill="var(--paper-2)" stroke="var(--edge)" stroke-width="2"/>
+              <text class="node-label" text-anchor="middle" y="5">Chief of staff</text>
+            </g>
+            <g class="topo-node node-agent" transform="translate(440 100)">
+              <circle class="node-ring" r="34" fill="var(--paper-2)" stroke="var(--edge)" stroke-width="2"/>
+              <text class="node-label" text-anchor="middle" y="5">Security</text>
+            </g>
+            <g class="topo-node node-agent" transform="translate(100 300)">
+              <circle class="node-ring" r="34" fill="var(--paper-2)" stroke="var(--edge)" stroke-width="2"/>
+              <text class="node-label" text-anchor="middle" y="5">Home lab</text>
+            </g>
+            <g class="topo-node node-agent" transform="translate(460 310)">
+              <circle class="node-ring" r="34" fill="var(--paper-2)" stroke="var(--edge)" stroke-width="2"/>
+              <text class="node-label" text-anchor="middle" y="5">Writing</text>
+            </g>
+            <g class="topo-node node-agent" transform="translate(280 400)">
+              <circle class="node-ring" r="34" fill="var(--paper-2)" stroke="var(--edge)" stroke-width="2"/>
+              <text class="node-label" text-anchor="middle" y="5">Coach</text>
+            </g>
+
+            <g class="topo-node node-hub" transform="translate(280 240)">
+              <circle r="58" fill="url(#nodeGlow)"/>
+              <circle class="hub-ring" r="48" fill="var(--paper-2)" stroke="var(--signal)" stroke-width="3"/>
+              <clipPath id="hub-clip">
+                <circle cx="0" cy="0" r="42"/>
+              </clipPath>
+              <image href="/bs.jpg" x="-42" y="-42" width="84" height="84" clip-path="url(#hub-clip)" preserveAspectRatio="xMidYMid slice"/>
+              <text class="hub-caption" text-anchor="middle" y="68">Bryan</text>
+            </g>
+          </svg>
+          <p class="topo-caption">Live-looking topology: specialists route through a chief-of-staff pattern. Same idea I use at home and teach for real work.</p>
+        </aside>
       </div>
-      <aside class="hero-portrait" aria-label="Bryan Smith">
-        <div class="portrait-frame">
-          <img src="/bs.jpg" alt="Bryan Smith" width="720" height="720">
-        </div>
-        <p class="portrait-caption">Cloud security by day. Digital workers for real work.</p>
-      </aside>
     </section>
 
-    <section id="writings" class="container section writings-featured" aria-labelledby="writings-heading">
-      <div class="writings-header">
+    <section id="writings" class="container section writings-section" aria-labelledby="writings-heading">
+      <div class="section-header">
         <p class="eyebrow">Writings</p>
         <h2 id="writings-heading">Notes from the edge of a problem</h2>
-        <p class="writings-intro">Digital workers, cloud security, and systems that hold up when it counts.</p>
+        <p class="section-intro">Digital workers, cloud security, and systems that hold up when it counts.</p>
       </div>
       <div class="writings-toolbar" aria-label="Filter and sort writings">
         <div class="writings-filters" role="group" aria-label="Filter by tag">
@@ -71,58 +155,106 @@
           <select id="writings-sort">
             <option value="newest">Newest</option>
             <option value="oldest">Oldest</option>
-            <option value="title">Title A–Z</option>
+            <option value="title">Title A to Z</option>
           </select>
         </div>
       </div>
       <p id="writings-status" class="writings-status" aria-live="polite"></p>
-      <div id="blog-grid" class="grid writings-grid" aria-live="polite"></div>
+      <div id="featured-writing" class="featured-writing" aria-live="polite"></div>
+      <div id="blog-grid" class="writings-list" aria-live="polite"></div>
     </section>
 
-    <section id="work" class="container section" aria-labelledby="work-heading">
+    <section id="builds" class="container section" aria-labelledby="builds-heading">
       <div class="section-header">
-        <p class="eyebrow">Selected work</p>
-        <h2 id="work-heading">Security and infrastructure I build</h2>
-        <p class="section-intro">Original repos that show how I work—secure cloud and tooling underneath the digital-worker story.</p>
+        <p class="eyebrow">Projects / Builds</p>
+        <h2 id="builds-heading">What I wire up when I am off the clock</h2>
+        <p class="section-intro">Digital workers, a home lab that earns its keep, and hands-on builds that keep me sharp.</p>
       </div>
-      <div id="projects-grid" class="grid work-grid" aria-live="polite"></div>
+      <div class="builds-board" role="list">
+        <article class="build-node" role="listitem">
+          <p class="build-kind">Digital workers</p>
+          <h3>Household agent mesh</h3>
+          <p>Chief-of-staff routing to specialist assistants for calendar, research, and chores. Practical automation, not demo theater.</p>
+        </article>
+        <article class="build-node" role="listitem">
+          <p class="build-kind">Home lab</p>
+          <h3>Home Assistant + UniFi</h3>
+          <p>Home Assistant (open-source home automation) and UniFi networking for a house that is observable, segmented, and a little fun.</p>
+        </article>
+        <article class="build-node" role="listitem">
+          <p class="build-kind">Off the clock</p>
+          <h3>Three-dimensional printing and first-person-view drones</h3>
+          <p>Three-dimensional (3D) prints and first-person-view (FPV) flying when I need to build with my hands instead of a keyboard.</p>
+        </article>
+        <article class="build-node" role="listitem">
+          <p class="build-kind">Community</p>
+          <h3>Monocacy Hills</h3>
+          <p>I run the neighborhood site for Monocacy Hills and coach my daughters&rsquo; Catholic Youth Organization (CYO) basketball.</p>
+        </article>
+      </div>
+      <div class="builds-repos">
+        <h3 class="builds-repos-heading">Open source snapshots</h3>
+        <div id="projects-grid" class="repo-list" aria-live="polite"></div>
+      </div>
     </section>
 
-    <section id="about" class="container section two-col" aria-labelledby="about-heading">
-      <div>
+    <section id="speaking" class="container section speaking-section" aria-labelledby="speaking-heading">
+      <div class="section-header">
+        <p class="eyebrow">Speaking</p>
+        <h2 id="speaking-heading">Talks for rooms that ship systems</h2>
+        <p class="section-intro">I speak with hiring managers, conference organizers, and peers about digital workers, cloud security leadership, and pre-sales architecture done without the hype.</p>
+      </div>
+      <div class="speaking-panel">
+        <p>Topics I am ready to cover: putting digital workers into real workflows, cloud security for builders, and how infrastructure experience shapes trustworthy automation.</p>
+        <p class="todo-note">TODO for Bryan: add confirmed talk titles, events, and links when you want them listed here.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="#contact">Invite me to speak</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="container section about-section" aria-labelledby="about-heading">
+      <div class="about-copy">
         <p class="eyebrow">About</p>
-        <h2 id="about-heading">Who I teach, and how we start</h2>
-        <p>I work with individuals who want leverage from digital assistants, SMBs wiring them into day-to-day ops, and enterprise teams that need the same ideas to survive security and reliability review.</p>
-        <p>A first conversation is usually concrete: one workflow that burns time, what a digital worker could own, and what has to be true underneath (access, data, cloud controls) so it does not fall over.</p>
-        <p class="about-aside">By day I lead cloud cybersecurity work at Check Point. Earlier I built resilient network, wireless, and voice infrastructure. That mix is why I care that the platforms around automation actually hold up.</p>
+        <h2 id="about-heading">Husband, dad of six, builder in the Lehigh Valley</h2>
+        <p>I live in the Lehigh Valley, Pennsylvania. By day I work as a cloud security Solutions Architect (ranked in the top five of thirteen Solutions Architects across the Americas). Before that I was an information technology infrastructure engineer, deep in networks, wireless, and voice systems that had to stay up.</p>
+        <p>My passion is building artificial intelligence digital workers and assistants people can actually use: individuals, small and midsize businesses (SMBs), and enterprises. At home that looks like a chief-of-staff agent routing to specialists. In the community it looks like coaching CYO basketball and keeping Monocacy Hills informed online.</p>
+        <p class="about-aside">Personal voice lives here at bryansmith.tech. If you need consulting framing, that lives elsewhere. This site is for hiring managers and executives exploring artificial intelligence security and pre-sales leadership, conference organizers, and peers who read the Writings.</p>
       </div>
-      <div class="skills-card">
-        <h3>What a first session covers</h3>
-        <ul>
-          <li>Pick one high-friction workflow worth automating</li>
-          <li>Map where a digital assistant or worker fits</li>
-          <li>Name the security and reliability constraints early</li>
-          <li>Leave with a small, shippable next step</li>
-        </ul>
-      </div>
+      <aside class="about-portrait" aria-label="Portrait of Bryan Smith">
+        <div class="portrait-frame">
+          <img src="/bs.jpg" alt="Bryan Smith" width="720" height="720">
+        </div>
+        <p class="portrait-caption">Lehigh Valley · cloud security · digital workers</p>
+      </aside>
     </section>
 
     <section id="contact" class="container section contact-section" aria-labelledby="contact-heading">
       <div class="contact-panel">
         <p class="eyebrow">Contact</p>
-        <h2 id="contact-heading">Let&rsquo;s talk digital workers</h2>
-        <p class="section-intro">Message me on LinkedIn with the workflow you want to improve. I read every note and will share the fastest way to continue—including email when that fits better.</p>
+        <h2 id="contact-heading">Let&rsquo;s map the next node</h2>
+        <p class="section-intro">Message me on LinkedIn with the workflow or talk idea on your mind. I read every note and will share the fastest way to continue, including email when that fits better.</p>
         <div class="cta-row">
           <a class="btn primary" target="_blank" rel="noopener" href="https://www.linkedin.com/in/bryan-j-smith/">Message me on LinkedIn</a>
         </div>
-        <nav class="social-links" aria-label="Social profiles"><a class="social-link" href="https://github.com/chkp-bryans" target="_blank" rel="noopener" aria-label="GitHub"><span class="social-icon social-icon-github" aria-hidden="true"></span></a><a class="social-link" href="https://x.com/psuimpreza" target="_blank" rel="noopener" aria-label="X"><span class="social-icon social-icon-x" aria-hidden="true"></span></a><a class="social-link" href="https://www.instagram.com/psuimpreza/" target="_blank" rel="noopener" aria-label="Instagram"><span class="social-icon social-icon-instagram" aria-hidden="true"></span></a><a class="social-link" href="https://www.reddit.com/user/psuimpreza/" target="_blank" rel="noopener" aria-label="Reddit"><span class="social-icon social-icon-reddit" aria-hidden="true"></span></a></nav>
+        <nav class="social-links" aria-label="Social profiles">
+          <a class="social-link" href="https://github.com/chkp-bryans" target="_blank" rel="noopener" aria-label="GitHub"><span class="social-icon social-icon-github" aria-hidden="true"></span></a>
+          <a class="social-link" href="https://x.com/psuimpreza" target="_blank" rel="noopener" aria-label="X"><span class="social-icon social-icon-x" aria-hidden="true"></span></a>
+          <a class="social-link" href="https://www.instagram.com/psuimpreza/" target="_blank" rel="noopener" aria-label="Instagram"><span class="social-icon social-icon-instagram" aria-hidden="true"></span></a>
+          <a class="social-link" href="https://www.reddit.com/user/psuimpreza/" target="_blank" rel="noopener" aria-label="Reddit"><span class="social-icon social-icon-reddit" aria-hidden="true"></span></a>
+        </nav>
       </div>
     </section>
   </main>
 
   <footer class="container footer">
     <small>&copy; <span id="year"></span> Bryan Smith · bryansmith.tech</small>
-    <nav class="social-links social-links-footer" aria-label="Social profiles"><a class="social-link" href="https://github.com/chkp-bryans" target="_blank" rel="noopener" aria-label="GitHub"><span class="social-icon social-icon-github" aria-hidden="true"></span></a><a class="social-link" href="https://x.com/psuimpreza" target="_blank" rel="noopener" aria-label="X"><span class="social-icon social-icon-x" aria-hidden="true"></span></a><a class="social-link" href="https://www.instagram.com/psuimpreza/" target="_blank" rel="noopener" aria-label="Instagram"><span class="social-icon social-icon-instagram" aria-hidden="true"></span></a><a class="social-link" href="https://www.reddit.com/user/psuimpreza/" target="_blank" rel="noopener" aria-label="Reddit"><span class="social-icon social-icon-reddit" aria-hidden="true"></span></a></nav>
+    <nav class="social-links social-links-footer" aria-label="Social profiles">
+      <a class="social-link" href="https://github.com/chkp-bryans" target="_blank" rel="noopener" aria-label="GitHub"><span class="social-icon social-icon-github" aria-hidden="true"></span></a>
+      <a class="social-link" href="https://x.com/psuimpreza" target="_blank" rel="noopener" aria-label="X"><span class="social-icon social-icon-x" aria-hidden="true"></span></a>
+      <a class="social-link" href="https://www.instagram.com/psuimpreza/" target="_blank" rel="noopener" aria-label="Instagram"><span class="social-icon social-icon-instagram" aria-hidden="true"></span></a>
+      <a class="social-link" href="https://www.reddit.com/user/psuimpreza/" target="_blank" rel="noopener" aria-label="Reddit"><span class="social-icon social-icon-reddit" aria-hidden="true"></span></a>
+    </nav>
   </footer>
 
   <script src="/js/app.js" defer></script>
