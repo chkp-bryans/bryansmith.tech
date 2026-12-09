@@ -213,9 +213,15 @@ function renderWritingPage(post) {
     .slice(0, 4)
     .map((t) => `<span class="badge">${escapeHtml(t)}</span>`)
     .join("");
-  const cover = post.cover
-    ? `<img class="writing-cover" src="${escapeHtml(post.cover)}" alt="">`
-    : "";
+  // Skip the hero when the body already embeds the same cover image (avoids duplicates).
+  const coverAlreadyInBody =
+    Boolean(post.cover) &&
+    typeof post.html === "string" &&
+    post.html.includes(`src="${post.cover}"`);
+  const cover =
+    post.cover && !coverAlreadyInBody
+      ? `<img class="writing-cover" src="${escapeHtml(post.cover)}" alt="">`
+      : "";
   const displayDate = formatDisplayDate(post.date);
   const readLabel = post.readMinutes ? `${post.readMinutes} min read` : "";
   return `<!doctype html>
