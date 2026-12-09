@@ -170,7 +170,17 @@ function renderWritings() {
       : `${posts.length} writing${posts.length === 1 ? "" : "s"}`;
   }
 
-  target.querySelectorAll(".writing-card").forEach((card) => {
+  const cardObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      cardObserver.unobserve(entry.target);
+    });
+  }, { threshold: 0.08 });
+
+  target.querySelectorAll(".writing-card").forEach((card, index) => {
+    card.style.transitionDelay = `${Math.min(index * 45, 360)}ms`;
+    cardObserver.observe(card);
     const link = card.querySelector("h3 a");
     if (!link) return;
     card.style.cursor = "pointer";

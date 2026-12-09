@@ -61,13 +61,28 @@ Current production is a **single Node/Express `app` container** on Dokploy (`dok
    - `GOATCOUNTER_CODE` (optional; production: `psuimpreza`)
    - `SITE_URL` (optional; Open Graph absolute URLs, defaults to https://bryansmith.tech)
    - `NODE_ENV=production` (optional; compose defaults)
-   - `PORT=3000` (optional; compose defaults)
-5. Map domain `bryansmith.tech` and enable TLS at **Dokploy ingress** → container port **3000**.
+   - `PORT` (optional; compose currently defaults the container to port **80**)
+5. Map domain `bryansmith.tech` and enable TLS at **Dokploy ingress** → the compose service port (see `docker-compose.yml`).
 6. Deploy and verify:
    - `https://bryansmith.tech/`
    - `https://bryansmith.tech/api/health`
 
 Do **not** require nginx or Nano credentials for this deployment path.
+
+## Staging (executive redesign)
+
+Visual redesign work ships on branch **`staging/executive-redesign`** and must **not** be merged to `main` until Bryan approves.
+
+To preview on Dokploy without touching production:
+
+1. Create a **separate** Dokploy app (example: `bryansmith-tech-staging`).
+2. Point that app at branch `staging/executive-redesign` and `docker-compose.yml`.
+3. Attach a staging-only domain (for example `staging.bryansmith.tech`).
+4. Prefer omitting `GOATCOUNTER_CODE` on staging; set `SITE_URL` to the staging URL.
+5. Leave the production app on `main` / `bryansmith.tech`.
+
+Full step-by-step: see **DEPLOYMENT.md §10 Staging preview**.
+Dokploy API secrets are not available in local/agent VMs—configure staging in the Dokploy UI.
 
 ## Optional / future components
 
