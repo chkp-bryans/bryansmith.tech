@@ -31,7 +31,7 @@ function projectCard(repo) {
   const title = repo.name || "Project";
   const description = repo.description || "Open on GitHub for details.";
   return `
-    <article class="card work-card">
+    <article class="repo-card">
       <h3><a href="${escapeAttr(repo.url)}" target="_blank" rel="noopener">${escapeHtml(title)}</a></h3>
       <p>${escapeHtml(description)}</p>
       <div class="card-meta">
@@ -42,32 +42,53 @@ function projectCard(repo) {
   `;
 }
 
-function blogCard(post, latestSlug) {
-  const visibleTags = (post.tags || []).slice(0, 2);
-  const tags = visibleTags
-    .map((t) => `<button type="button" class="badge tag-badge" data-tag="${escapeAttr(t)}" aria-label="Filter by ${escapeAttr(t)}">${escapeHtml(t)}</button>`)
-    .join("");
-  const cover = post.cover
-    ? `<div class="card-cover"><img src="${escapeAttr(post.cover)}" alt="" loading="lazy" decoding="async"></div>`
-    : `<div class="card-cover card-cover-fallback" aria-hidden="true"></div>`;
-  const isLatest = latestSlug && post.slug === latestSlug;
-  const latest = isLatest ? `<span class="badge latest-badge">Latest</span>` : "";
+function featuredCard(post) {
+  if (!post) return "";
   const dateLabel = post.displayDate || formatDisplayDate(post.date);
   const readLabel = post.readMinutes ? `${post.readMinutes} min read` : "";
+  const cover = post.cover
+    ? `<div class="featured-cover"><img src="${escapeAttr(post.cover)}" alt="" loading="eager" decoding="async"></div>`
+    : `<div class="featured-cover featured-cover-fallback" aria-hidden="true"></div>`;
+  const tags = (post.tags || [])
+    .slice(0, 3)
+    .map((t) => `<span class="badge">${escapeHtml(t)}</span>`)
+    .join("");
   return `
-    <article class="card writing-card${isLatest ? " writing-card-latest" : ""}" data-slug="${escapeAttr(post.slug)}">
+    <a class="featured-card" href="/writings/${encodeURIComponent(post.slug)}">
       ${cover}
-      <div class="card-body">
-        <h3><a href="/writings/${encodeURIComponent(post.slug)}">${escapeHtml(post.title)}</a></h3>
+      <div class="featured-body">
+        <p class="featured-kicker">Featured</p>
+        <h3>${escapeHtml(post.title)}</h3>
         <p>${escapeHtml(post.excerpt)}</p>
-        <div class="card-meta">
-          ${latest}
+        <div class="featured-meta">
+          <span class="badge latest-badge">Latest</span>
           <span class="badge">${escapeHtml(dateLabel)}</span>
           ${readLabel ? `<span class="badge">${escapeHtml(readLabel)}</span>` : ""}
+          ${tags}
         </div>
-        ${tags ? `<p class="card-meta">${tags}</p>` : ""}
       </div>
-    </article>
+    </a>
+  `;
+}
+
+function writingRow(post) {
+  const dateLabel = post.displayDate || formatDisplayDate(post.date);
+  const readLabel = post.readMinutes ? `${post.readMinutes} min` : "";
+  const cover = post.cover
+    ? `<div class="writing-row-cover"><img src="${escapeAttr(post.cover)}" alt="" loading="lazy" decoding="async"></div>`
+    : `<div class="writing-row-cover"><div class="writing-row-cover-fallback" aria-hidden="true"></div></div>`;
+  return `
+    <a class="writing-row" href="/writings/${encodeURIComponent(post.slug)}" data-slug="${escapeAttr(post.slug)}">
+      ${cover}
+      <div>
+        <h3>${escapeHtml(post.title)}</h3>
+        <p>${escapeHtml(post.excerpt)}</p>
+      </div>
+      <div class="writing-row-meta">
+        <span>${escapeHtml(dateLabel)}</span>
+        ${readLabel ? `<span>${escapeHtml(readLabel)}</span>` : ""}
+      </div>
+    </a>
   `;
 }
 
@@ -147,6 +168,7 @@ function renderTagFilters() {
 }
 
 function renderWritings() {
+  const featuredHost = document.getElementById("featured-writing");
   const target = document.getElementById("blog-grid");
   const status = document.getElementById("writings-status");
   const sortSelect = document.getElementById("writings-sort");
@@ -157,36 +179,27 @@ function renderWritings() {
 
   const posts = sortedFilteredPosts();
   if (!posts.length) {
-    target.innerHTML = `<article class="card"><p>No writings match this tag. Clear the filter to see everything.</p></article>`;
+    if (featuredHost) featuredHost.innerHTML = "";
+    target.innerHTML = `<article class="repo-card"><p>No writings match this tag. Clear the filter to see everything.</p></article>`;
     if (status) status.textContent = writingsState.tag ? `0 writings tagged “${writingsState.tag}”` : "";
     return;
   }
 
+  const [featured, ...rest] = posts;
+  const showFeatured = !writingsState.tag && writingsState.sort === "newest";
+  if (featuredHost) {
+    featuredHost.innerHTML = showFeatured ? featuredCard(featured) : "";
+  }
+
+  const listPosts = showFeatured ? rest : posts;
   target.classList.remove("loading");
-  target.innerHTML = posts.map((post) => blogCard(post, writingsState.latestSlug)).join("");
+  target.innerHTML = listPosts.map((post) => writingRow(post)).join("");
+
   if (status) {
     status.textContent = writingsState.tag
       ? `${posts.length} writing${posts.length === 1 ? "" : "s"} tagged “${writingsState.tag}”`
       : `${posts.length} writing${posts.length === 1 ? "" : "s"}`;
   }
-
-  target.querySelectorAll(".writing-card").forEach((card) => {
-    const link = card.querySelector("h3 a");
-    if (!link) return;
-    card.style.cursor = "pointer";
-    card.addEventListener("click", (event) => {
-      if (event.target.closest("a, button")) return;
-      window.location.href = link.href;
-    });
-  });
-
-  target.querySelectorAll(".tag-badge").forEach((btn) => {
-    btn.addEventListener("click", (event) => {
-      event.preventDefault();
-      event.stopPropagation();
-      setWritingsTag(btn.getAttribute("data-tag") || "");
-    });
-  });
 }
 
 function setWritingsTag(tag) {
@@ -218,9 +231,10 @@ function initWritingsControls() {
 }
 
 function renderLoading(target, count) {
+  if (!target) return;
   target.classList.add("loading");
   target.innerHTML = Array.from({ length: count }, () => `
-    <article class="card">
+    <article class="repo-card">
       <h3>Loading...</h3>
       <p>Fetching content...</p>
     </article>
@@ -230,19 +244,24 @@ function renderLoading(target, count) {
 async function loadProjects() {
   const target = document.getElementById("projects-grid");
   if (!target) return;
-  renderLoading(target, 3);
+  renderLoading(target, 2);
   try {
     const data = await getJSON("/api/showcase");
     target.classList.remove("loading");
     target.innerHTML = data.repos.map(projectCard).join("");
   } catch (_err) {
     target.classList.remove("loading");
-    target.innerHTML = `<article class="card"><p>Unable to load selected work right now.</p></article>`;
+    target.innerHTML = `<article class="repo-card"><p>Unable to load open source snapshots right now.</p></article>`;
   }
 }
 
 async function loadBlog() {
   const target = document.getElementById("blog-grid");
+  if (!target) return;
+  const featuredHost = document.getElementById("featured-writing");
+  if (featuredHost) {
+    featuredHost.innerHTML = `<div class="featured-card" aria-hidden="true"><div class="featured-cover featured-cover-fallback"></div><div class="featured-body"><p class="featured-kicker">Featured</p><h3>Loading...</h3><p>Fetching writings...</p></div></div>`;
+  }
   renderLoading(target, 3);
   readWritingsParams();
   initWritingsControls();
@@ -252,8 +271,9 @@ async function loadBlog() {
     writingsState.latestSlug = writingsState.posts[0] ? writingsState.posts[0].slug : "";
     renderWritings();
   } catch (_err) {
+    if (featuredHost) featuredHost.innerHTML = "";
     target.classList.remove("loading");
-    target.innerHTML = `<article class="card"><p>Unable to load writings right now.</p></article>`;
+    target.innerHTML = `<article class="repo-card"><p>Unable to load writings right now.</p></article>`;
   }
 }
 
@@ -274,8 +294,38 @@ function initMobileNav() {
   });
 }
 
+function initThemeToggle() {
+  const button = document.getElementById("theme-toggle");
+  if (!button) return;
+
+  const syncLabel = () => {
+    const theme = document.documentElement.getAttribute("data-theme") || "light";
+    button.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+    const label = button.querySelector(".theme-toggle-label");
+    if (label) label.textContent = theme === "dark" ? "Light" : "Dark";
+  };
+
+  syncLabel();
+  button.addEventListener("click", () => {
+    const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+    const next = current === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try {
+      localStorage.setItem("bs-theme", next);
+    } catch (_err) {
+      /* ignore quota / private mode */
+    }
+    syncLabel();
+  });
+}
+
 function initInteractions() {
-  const revealItems = document.querySelectorAll(".hero-copy-block, .hero-portrait, .section, .footer");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const revealItems = document.querySelectorAll(".hero-copy-block, .hero-topology, .section, .footer");
+  if (reduce) {
+    revealItems.forEach((item) => item.classList.add("is-visible"));
+    return;
+  }
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
@@ -283,16 +333,13 @@ function initInteractions() {
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.1 });
   revealItems.forEach((item) => observer.observe(item));
-
-  document.addEventListener("pointermove", (event) => {
-    document.documentElement.style.setProperty("--pointer-x", `${event.clientX}px`);
-    document.documentElement.style.setProperty("--pointer-y", `${event.clientY}px`);
-  });
 }
 
-document.getElementById("year").textContent = new Date().getFullYear();
+const yearEl = document.getElementById("year");
+if (yearEl) yearEl.textContent = new Date().getFullYear();
+initThemeToggle();
 initMobileNav();
 initInteractions();
 loadProjects();

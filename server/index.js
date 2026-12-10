@@ -206,6 +206,10 @@ function ogImageMetaTags(coverPath, absoluteImageUrl) {
   return lines.join("\n");
 }
 
+function themeBootScript() {
+  return `<script src="/js/theme-boot.js"></script>`;
+}
+
 function renderWritingPage(post) {
   const url = `${SITE_URL}/writings/${encodeURIComponent(post.slug)}`;
   const image = absoluteUrl(post.cover || "/bs.jpg");
@@ -248,25 +252,34 @@ ${ogImageMetaTags(post.cover, image)}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/styles.css?v=social2">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css?v=systems2">
+  ${themeBootScript()}
   ${goatCounterSnippet()}
 </head>
 <body class="writing-page">
-  <div class="page-atmosphere" aria-hidden="true"></div>
+  <div class="topo-atmosphere" aria-hidden="true"></div>
   <a class="skip-link" href="#writing-content">Skip to main content</a>
   <header class="site-header" aria-label="Site header">
     <nav class="container nav" aria-label="Primary navigation">
       <a href="/" class="logo" aria-label="Bryan Smith home">
-        <img class="logo-mark" src="/brand-mark.svg" width="28" height="28" alt="">
+        <img class="logo-mark" src="/brand-mark.svg" width="32" height="32" alt="">
         <span class="logo-text">
           <span class="logo-name">Bryan Smith</span>
           <span class="logo-domain">bryansmith.tech</span>
         </span>
       </a>
-      <div class="nav-links">
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch color theme">
+          <span class="theme-toggle-icon" aria-hidden="true"></span>
+          <span class="theme-toggle-label">Theme</span>
+        </button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      </div>
+      <div id="primary-nav" class="nav-links">
         <a href="/#writings">Writings</a>
-        <a href="/#work">Selected work</a>
+        <a href="/#builds">Builds</a>
+        <a href="/#speaking">Speaking</a>
         <a href="/#about">About</a>
         <a href="/#contact">Contact</a>
       </div>
@@ -286,6 +299,7 @@ ${ogImageMetaTags(post.cover, image)}
     <small>&copy; ${new Date().getFullYear()} Bryan Smith · bryansmith.tech</small>
     ${socialLinksHtml(true)}
   </footer>
+  <script src="/js/app.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
   <script src="/js/mermaid-boot.js"></script>
 </body>
@@ -299,10 +313,15 @@ function renderNotFoundPage() {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Not found | Bryan Smith</title>
-  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css?v=systems2">
+  ${themeBootScript()}
   ${goatCounterSnippet()}
 </head>
 <body class="writing-page">
+  <div class="topo-atmosphere" aria-hidden="true"></div>
   <main class="container writing-main">
     <h1>Writing not found</h1>
     <p><a href="/#writings">Back to writings</a></p>
