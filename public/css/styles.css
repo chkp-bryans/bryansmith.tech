@@ -18,7 +18,7 @@
   --focus: #3d7ea6;
   --header-bg: rgba(233, 238, 242, 0.88);
   --shadow: 0 1px 0 rgba(23, 28, 34, 0.04), 0 16px 36px rgba(23, 28, 34, 0.08);
-  --font-display: "Syne", "Figtree", "Segoe UI", sans-serif;
+  --font-display: "Bricolage Grotesque", "Figtree", "Segoe UI", sans-serif;
   --font-body: "Figtree", "Segoe UI", sans-serif;
   --font-mono: "DM Mono", ui-monospace, monospace;
   --radius: 4px;
@@ -273,7 +273,8 @@ body {
   font-family: var(--font-display);
   font-size: clamp(2.6rem, 7vw, 4.6rem);
   font-weight: 800;
-  letter-spacing: -0.04em;
+  font-optical-sizing: auto;
+  letter-spacing: -0.045em;
   line-height: 0.92;
   color: var(--ink);
 }
@@ -304,7 +305,8 @@ h3 {
   line-height: 1.08;
   font-family: var(--font-display);
   font-weight: 750;
-  letter-spacing: -0.03em;
+  font-optical-sizing: auto;
+  letter-spacing: -0.035em;
   color: var(--ink);
 }
 
