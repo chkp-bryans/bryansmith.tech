@@ -840,6 +840,14 @@ h3 {
   color: var(--ink-soft);
 }
 
+.speaking-panel a {
+  color: var(--edge);
+}
+
+.speaking-panel a:hover {
+  color: var(--signal);
+}
+
 .todo-note {
   margin: 0 0 18px !important;
   padding: 10px 12px;
