@@ -840,14 +840,12 @@ h3 {
   color: var(--ink-soft);
 }
 
-.todo-note {
-  margin: 0 0 18px !important;
-  padding: 10px 12px;
-  border-left: 3px solid var(--flare);
-  background: rgba(240, 180, 41, 0.12);
-  color: var(--ink) !important;
-  font-family: var(--font-mono);
-  font-size: 0.88rem;
+.speaking-panel a {
+  color: var(--edge);
+}
+
+.speaking-panel a:hover {
+  color: var(--signal);
 }
 
 .about-section {
