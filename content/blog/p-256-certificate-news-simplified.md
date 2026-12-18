@@ -40,6 +40,16 @@ The show's summary: the two leading browsers put P-256 certificate authorities o
 
 It affects around 25% of unexpired certificates these browsers trust, but more than 99% of those expire before the deadline anyway, so most sites move off P-256 simply by renewing. About three quarters of the current exposure comes from one intermediate, Google Trust Services' WE1, which Cloudflare hands to most of its customers. Let's Encrypt needs no change, since its roots and intermediates already sign with P-384.
 
+## A real example: monocacyhills.com
+
+[monocacyhills.com](https://monocacyhills.com) sits behind Cloudflare. On December 18, 2026, [p256check.com](https://p256check.com/) flagged it because its certificate chains through WE1, an intermediate certificate authority (CA) whose key is P-256.
+
+![p256check.com result for monocacyhills.com showing the WE1 P-256 intermediate](/monocacyhills-p256check.png)
+
+The red WE1 line is the problem. The site's own certificate also uses P-256, but that alone is not what Chrome will reject. The root, GTS Root R4, uses P-384 and is fine. The current certificate expires on March 1, 2027, two weeks before the March 15 deadline.
+
+Cloudflare says it will reissue the certificates it manages onto P-384 chains by January 15, 2027, so sites using those managed certificates do not need to do anything. See [Cloudflare's December 11 post](https://blog.cloudflare.com/pq-your-domain/).
+
 ## Next steps
 
 1. Check your sites at [https://p256check.com/](https://p256check.com/).
