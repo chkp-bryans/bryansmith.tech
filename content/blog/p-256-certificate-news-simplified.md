@@ -42,24 +42,13 @@ It affects around 25% of unexpired certificates these browsers trust, but more t
 
 ## A real example: monocacyhills.com
 
-[monocacyhills.com](https://monocacyhills.com) is my neighborhood site. It sits behind Cloudflare, so visitors see a certificate Cloudflare manages. On December 18, 2026, [p256check.com](https://p256check.com/) showed the same chain as the screenshot below.
+[monocacyhills.com](https://monocacyhills.com) sits behind Cloudflare. On December 18, 2026, [p256check.com](https://p256check.com/) flagged it because its certificate chains through WE1, an intermediate certificate authority (CA) whose key is P-256.
 
-![p256check.com result for monocacyhills.com: chains to a P-256 CA, Chrome will block from March 15 2027, intermediate WE1 and leaf both P-256, root GTS Root R4 is P-384](/monocacyhills-p256check.png)
+![p256check.com result for monocacyhills.com showing the WE1 P-256 intermediate](/monocacyhills-p256check.png)
 
-The checker heading says the site chains to a P-256 CA, and that Chrome will block it from March 15, 2027. The red finding is the intermediate CA: WE1 uses a P-256 key. That is the problem. The site's own leaf certificate key is also P-256. The checker notes that, but leaf P-256 by itself is not what browsers will reject.
+The red WE1 line is the problem. The site's own certificate also uses P-256, but that alone is not what Chrome will reject. The root, GTS Root R4, uses P-384 and is fine. The current certificate expires on March 1, 2027, two weeks before the March 15 deadline.
 
-Breaking down the chain:
-
-- Leaf `monocacyhills.com`: ECDSA P-256, signed with ecdsa-with-SHA256, issuer WE1, expires 2027-03-01.
-- Intermediate WE1: ECDSA P-256, signed with ecdsa-with-SHA384, issuer GTS Root R4, expires 2029-02-20.
-- Root GTS Root R4 from the trust store: ECDSA P-384, expires 2036-06-22. That root is fine.
-- A cross-signed copy labeled not needed: GTS Root R4, also P-384, expires 2028-01-28.
-
-Response headers show the server as `cloudflare`. The leaf and WE1 both use `prime256v1` (another name for P-256). The root is P-384.
-
-In plain English: the red intermediate is the problem because WE1 is the CA whose key is P-256. A P-256 leaf alone is not the rejection trigger. The P-384 root is fine. The current leaf expires on March 1, 2027, two weeks before the March 15 deadline.
-
-Cloudflare's December 11, 2026 post, [Post-quantum your domain](https://blog.cloudflare.com/pq-your-domain/), says Cloudflare is reissuing the certificates it manages for the visitor-to-Cloudflare connection onto chains that use only P-384 CA keys. It is also moving each certificate's own key from P-256 to P-384, and plans to finish by January 15, 2027. If Cloudflare manages the certificate, Cloudflare says there is nothing to do. Custom uploaded certificates are not reissued automatically and need replacement by February 23, 2027. There is no dashboard control that forces the managed reissue early.
+Cloudflare says it will reissue the certificates it manages onto P-384 chains by January 15, 2027, so sites using those managed certificates do not need to do anything. See [Cloudflare's December 11 post](https://blog.cloudflare.com/pq-your-domain/).
 
 ## Next steps
 
