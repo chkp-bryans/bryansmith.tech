@@ -1,0 +1,56 @@
+---
+title: "The P-256 certificate news, simplified"
+date: "2026-12-18"
+excerpt: "If the P-256 certificate headlines felt confusing, here is the plain version, based on Security Now episode 1108, and what to do before the March 2027 browser deadline."
+tags: "Security, Certificates, Cryptography, P-256, PKI"
+cover: "/certificate-signing-diagram.png"
+---
+
+If the P-256 certificate headlines felt confusing, here is the plain version, based on Security Now episode 1108, "P-256: An Obituary" (December 8, 2026).
+
+## What a certificate is
+
+A TLS (Transport Layer Security) certificate is the digital ID card a website shows your browser. It names the site and carries the site's public key, the shareable half of a key pair used to set up the secure connection.
+
+A Certificate Authority (CA) is a trusted issuer. It signs the certificate with its private key, a secret only the CA holds. Your browser checks that signature with the CA's public key. If the check passes, the certificate is genuine and unaltered.
+
+![How a Certificate Authority signs a TLS certificate](/certificate-signing-diagram.png)
+
+## What P-256 is, and a little history
+
+P-256 is a specific elliptic curve, a mathematical shape used to build keys. ECDSA (Elliptic Curve Digital Signature Algorithm) is the signing method that uses it.
+
+It was introduced on August 16, 1997, and is credited to Jerry Solinas of the NSA (National Security Agency). It goes by three names: P-256 at NIST (the National Institute of Standards and Technology), secp256r1, and prime256v1. Its starting seed was never fully explained, and after the 2013 Dual_EC_DRBG (Dual Elliptic Curve Deterministic Random Bit Generator) random-number backdoor, some researchers wondered whether that seed hid a problem too. In 2015 the NSA's CNSA (Commercial National Security Algorithm) suite kept the larger sibling curve, P-384, and left P-256 off.
+
+## Where you already use it
+
+P-256 shows up in TLS handshakes, passkeys and FIDO (Fast IDentity Online) security keys, software updates, DNSSEC (the signatures that protect DNS lookups), eSIM activations, JSON (JavaScript Object Notation) Web Tokens, Certificate Transparency logs, and Apple's Secure Enclave. TLS 1.3 requires every implementation to support it.
+
+## What changed
+
+On December 2, the NSA urged a move to post-quantum cryptography, algorithms designed to resist future quantum computers. P-256 was missing from its list of approved curves.
+
+On December 5, Anthropic and OpenAI said their researchers had separately found weaknesses in some of the cryptography that protects the internet, that those weaknesses "are in the underlying mathematics and have always existed," and that they are "not an immediate threat to the public." They did not name the algorithms.
+
+Then the browsers moved. Google said that as of March 15, 2027, Chrome intends to stop trusting CA keys that use ECDSA P-256. Microsoft said that by the same date, Edge will stop trusting any site certificate that chains to a CA with an ECDSA P-256 key. A chain is the path from the site's certificate, through any intermediate CAs, up to a root the browser trusts. A P-256 signature anywhere in that chain means a full-page warning in Chrome.
+
+The show's summary: the two leading browsers put P-256 certificate authorities on a roughly 100-day clock, while nobody has officially said that P-256 has any problem at all.
+
+## How big is this?
+
+It affects around 25% of unexpired certificates these browsers trust, but more than 99% of those expire before the deadline anyway, so most sites move off P-256 simply by renewing. About three quarters of the current exposure comes from one intermediate, Google Trust Services' WE1, which Cloudflare hands to most of its customers. Let's Encrypt needs no change, since its roots and intermediates already sign with P-384.
+
+## Next steps
+
+1. Check your sites at [https://p256check.com/](https://p256check.com/).
+2. If a chain uses a P-256 signature, plan the replacement before March 15, 2027, and ask your CA what it is moving to.
+3. Inventory where you use cryptography, including VPNs, TLS, certificates, and software signing, and note which algorithm each one uses.
+4. Turn on post-quantum key exchange where your products already support it, starting with data that must stay confidential for years.
+5. Treat certificates and signing as their own project. They take the longest, because everyone who checks the signature has to support the new algorithm.
+
+Check Point's write-up of this week, including where its products already use ML-KEM (Module-Lattice-Based Key-Encapsulation Mechanism, the NIST post-quantum algorithm for agreeing on encryption keys) and its six next steps in more detail:
+[https://blog.checkpoint.com/security/post-quantum-cryptography-what-happened-and-what-to-do-this-week/](https://blog.checkpoint.com/security/post-quantum-cryptography-what-happened-and-what-to-do-this-week/)
+
+ML-KEM protects the key exchange, which keeps traffic private. It does not replace the certificate signatures that P-256 is used for. Those signatures are a separate migration.
+
+The useful signal is not the rumor. It is the browser deadline.
